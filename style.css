@@ -95,7 +95,7 @@ a {
 }
 
 .hero-identity {
-  text-align: left;
+  text-align: center;
 }
 
 .hero-name {
@@ -107,10 +107,10 @@ a {
 }
 
 .avatar-wrap {
-  width: 84px;
-  height: 84px;
-  margin: 0 0 20px;
-  border-radius: 2px;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 20px;
+  border-radius: 999px;
   overflow: hidden;
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -169,7 +169,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
+  gap: 14px 28px;
 }
 
 .btn-pill {
