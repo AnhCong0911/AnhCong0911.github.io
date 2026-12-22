@@ -125,7 +125,6 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: 55% 64%;
-  filter: grayscale(100%) contrast(1.05);
   font-size: 0.75rem;
   color: var(--text-muted);
   display: flex;
