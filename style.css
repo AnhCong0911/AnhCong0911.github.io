@@ -1,9 +1,9 @@
 :root {
-  --bg: #ffffff;
-  --surface: #f4f7f5;
-  --border: #dfe6e1;
-  --text: #0c0f0d;
-  --text-muted: #555c57;
+  --bg: #fafaf8;
+  --surface: #f3f4f1;
+  --border: #e2e5e0;
+  --text: #161817;
+  --text-muted: #59605b;
   --accent: #146c43;
   --accent-hover: #0f5132;
   --btn-text: #ffffff;
@@ -94,7 +94,7 @@ a {
   aspect-ratio: 16 / 6;
   min-height: 150px;
   max-height: 260px;
-  border-radius: 14px;
+  border-radius: 4px;
   overflow: hidden;
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -182,7 +182,7 @@ a {
   justify-content: center;
   min-height: 40px;
   padding: 9px 20px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -383,12 +383,11 @@ a {
   aspect-ratio: 4 / 5;
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 4px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.16);
 }
 
 .carousel-frame img {
