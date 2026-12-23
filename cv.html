@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV · Hoàng Anh — Leader Assistant</title>
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --paper: #ffffff;
+      --surface: #f3f4f1;
+      --border: #dfe3dd;
+      --text: #161817;
+      --text-muted: #555c57;
+      --accent: #146c43;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-print {
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      padding: 13mm 15mm;
+    }
+
+    /* Header */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cv-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cv-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      object-fit: cover;
+      object-position: 55% 64%;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .cv-kicker {
+      margin: 0 0 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .cv-name {
+      margin: 0 0 2px;
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .cv-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .cv-contact {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .cv-contact a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Summary */
+    .cv-summary {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .cv-summary strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Two-column layout */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding-top: 16px;
+    }
+
+    .cv-section {
+      margin-bottom: 18px;
+    }
+
+    .cv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      margin: 0 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .item {
+      margin-bottom: 12px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .item-meta {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .item-sub {
+      margin: 0 0 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .bullets {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .bullets li {
+      margin-bottom: 4px;
+    }
+
+    .bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Key-value rows */
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .kv-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--surface);
+      font-size: 12.5px;
+    }
+
+    .kv-list li:last-child {
+      border-bottom: none;
+    }
+
+    .kv-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .kv-val {
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 11.5px;
+      color: var(--text);
+    }
+
+    .availability-box {
+      padding: 10px 12px;
+      background-color: var(--surface);
+      border-left: 3px solid var(--accent);
+      font-size: 12.5px;
+    }
+
+    .availability-box strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .availability-box span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .cv-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cv-contact {
+        text-align: left;
+      }
+      .cv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #ffffff;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn-print" type="button" onclick="window.print()">Lưu / In PDF (A4)</button>
+  </div>
+
+  <main class="sheet">
+    <header class="cv-header">
+      <div class="cv-identity">
+        <img class="cv-avatar" src="assets/avatar.jpg" alt="Hoàng Anh">
+        <div>
+          <p class="cv-kicker">Ứng tuyển · Leader Assistant</p>
+          <h1 class="cv-name">Hoàng Anh</h1>
+          <p class="cv-sub">Sinh năm 2000 · Hà Nội · Kỹ sư vận hành</p>
+        </div>
+      </div>
+
+      <div class="cv-contact">
+        <div>Zalo / SĐT: <strong>0973468028</strong></div>
+        <div>Email: <a href="mailto:hoanganh911x@gmail.com">hoanganh911x@gmail.com</a></div>
+        <div>Facebook: <a href="https://www.facebook.com/hoanganh.09x/">fb.com/hoanganh.09x</a></div>
+        <div>Portfolio: <a href="https://anhcong0911.github.io/">anhcong0911.github.io</a></div>
+      </div>
+    </header>
+
+    <section class="cv-summary">
+      <strong>Định hướng:</strong> Đồng hành an toàn, kết nối đoàn và lưu giữ trải nghiệm qua từng cung đường. Gắn bó ổn định cuối tuần.
+    </section>
+
+    <div class="cv-grid">
+      <!-- Left Column -->
+      <div>
+        <section class="cv-section">
+          <h2 class="section-label">Kinh nghiệm &amp; Năng lực vận hành</h2>
+
+          <div class="item">
+            <div class="item-head">
+              <h3 class="item-title">Kỹ sư vận hành</h3>
+              <span class="item-meta">Hiện tại</span>
+            </div>
+            <p class="item-sub">Hà Nội</p>
+            <ul class="bullets">
+              <li>Quy trình &amp; checklist chặt chẽ; bình tĩnh xử lý sự cố.</li>
+              <li><strong>Kỹ năng tự động hóa &amp; công cụ AI:</strong> Tối ưu quy trình và chuẩn bị thông tin.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="item-head">
+              <h3 class="item-title">Kinh nghiệm Trekking &amp; Vai trò Leader Assistant</h3>
+            </div>
+            <ul class="bullets">
+              <li><strong>Trekking tự túc:</strong> Tự lên kế hoạch di chuyển, lịch trình &amp; bản đồ GPX.</li>
+              <li><strong>Giải leo núi Ngũ Chỉ Sơn (2.858m):</strong> Hoàn thành thực tế, duy trì thể lực &amp; giữ nhịp tốt.</li>
+              <li><strong>Đồng hành &amp; Hỗ trợ Media:</strong> Quan sát hỗ trợ thành viên, ghi lại khoảnh khắc đoàn.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="section-label">Kỹ năng &amp; Thế mạnh</h2>
+          <div class="tag-row">
+            <span class="tag">Trekking tự túc · Lên lịch trình</span>
+            <span class="tag">Tự động hóa · Công cụ AI</span>
+            <span class="tag">Gym · Running · Trekking</span>
+            <span class="tag">Hỗ trợ Media</span>
+            <span class="tag">Bản đồ GPX</span>
+            <span class="tag">Checklist · Xử lý sự cố</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <section class="cv-section">
+          <h2 class="section-label">Lịch rảnh đi đoàn</h2>
+          <div class="availability-box">
+            <strong>Thứ 7 &amp; Chủ nhật hàng tuần</strong>
+            <span>Nhận cung trong ngày &amp; 2N1Đ cuối tuần.</span>
+          </div>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="section-label">Hành trình đã đi</h2>
+          <ul class="kv-list">
+            <li>
+              <span class="kv-name">Giải leo núi Ngũ Chỉ Sơn</span>
+              <span class="kv-val">2.858m · T10</span>
+            </li>
+            <li>
+              <span class="kv-name">Đỉnh Yên Tử</span>
+              <span class="kv-val">1.068m · T7</span>
+            </li>
+            <li>
+              <span class="kv-name">Hàm Lợn · Ba Vì · Hồ Mắt Ngọc</span>
+              <span class="kv-val">Cung ngắn</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cv-section">
+          <h2 class="section-label">Kế hoạch thể lực &amp; Cột mốc</h2>
+          <ul class="kv-list">
+            <li>
+              <span class="kv-name">Đỉnh Vọng Lạc (1.201m)</span>
+              <span class="kv-val">26/12/2026</span>
+            </li>
+            <li>
+              <span class="kv-name">10km Bắc Ninh Legacy</span>
+              <span class="kv-val">10/01/2027</span>
+            </li>
+            <li>
+              <span class="kv-name">Kỳ Quan San (3.046m)</span>
+              <span class="kv-val">T01/2027</span>
+            </li>
+            <li>
+              <span class="kv-name">21km Đền Hùng Marathon</span>
+              <span class="kv-val">07/03/2027</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
